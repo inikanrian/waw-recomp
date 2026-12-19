@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#2D9CDB</color>
+    <color name="accent_dark">#1565C0</color>
+    <color name="accent_light">#90CAF9</color>
+    <color name="icon_accent">#2D9CDB</color>
+</resources>

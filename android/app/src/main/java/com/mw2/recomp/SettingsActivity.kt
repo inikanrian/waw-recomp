@@ -1148,7 +1148,7 @@ class SettingsActivity : AppCompatActivity() {
             val from = label.length + 1
             text.setSpan(android.text.style.RelativeSizeSpan(0.8f), from, text.length, 0)
             text.setSpan(
-                android.text.style.ForegroundColorSpan(if (on) 0xFFFF7A1A.toInt() else 0xFF7D8792.toInt()),
+                android.text.style.ForegroundColorSpan(if (on) Title.accentColor else 0xFF7D8792.toInt()),
                 from, text.length, 0,
             )
             view.text = text
@@ -1172,7 +1172,7 @@ class SettingsActivity : AppCompatActivity() {
                     val cut = e.toString().lastIndexOf(": ")
                     if (cut >= 0) {
                         e.setSpan(
-                            android.text.style.ForegroundColorSpan(0xFFFF7A1A.toInt()),
+                            android.text.style.ForegroundColorSpan(Title.accentColor),
                             cut + 2, e.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
                         )
                     }

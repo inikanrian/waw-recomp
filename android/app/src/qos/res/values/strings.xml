@@ -5,4 +5,5 @@
     <string name="disclaimer">UNOFFICIAL. NOT AFFILIATED WITH ACTIVISION, TREYARCH OR MICROSOFT.</string>
     <string name="title_campaign">CAMPAIGN</string>
     <string name="status_ready">Ready - campaign installed</string>
+    <string name="credit_line" translatable="false">Built with XenonRecomp</string>
 </resources>

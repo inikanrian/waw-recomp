@@ -126,6 +126,7 @@ enum class Title(val library: String, val executable: String) {
          */
         val isBo2: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo2.")
         val isQos: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.qos.")
+    val accentColor: Int get() = if (isQos) 0xFF2D9CDB.toInt() else 0xFFFF7A1A.toInt()
 
         /**
          * The launch data the campaign's startZombies leaves for the multiplayer's

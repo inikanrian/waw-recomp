@@ -25,7 +25,7 @@
             android:id="@+id/setup_step"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FF7A1A"
+            android:textColor="@color/accent"
             android:textSize="11sp"
             android:textStyle="bold"
             android:letterSpacing="0.15" />
@@ -67,8 +67,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:max="100"
-            android:progressTint="#FF7A1A"
-            android:indeterminateTint="#FF7A1A"
+            android:progressTint="@color/accent"
+            android:indeterminateTint="@color/accent"
             android:visibility="gone" />
 
         <TextView

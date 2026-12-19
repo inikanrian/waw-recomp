@@ -210,7 +210,7 @@
                         android:layout_width="48dp"
                         android:layout_height="2dp"
                         android:layout_marginTop="4dp"
-                        android:background="#FF7A1A" />
+                        android:background="@color/accent" />
 
                     <ScrollView
                         android:id="@+id/detail_scroll"
@@ -300,11 +300,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/wordmark_recompiled"
-                    android:textColor="#FF7A1A"
+                    android:textColor="@color/accent"
                     android:textSize="16sp"
                     android:fontFamily="sans-serif-black"
                     android:letterSpacing="0.14"
-                    android:shadowColor="#FF7A1A"
+                    android:shadowColor="@color/accent"
                     android:shadowRadius="10"
                     android:shadowDx="0"
                     android:shadowDy="0" />
@@ -314,12 +314,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/credit_line"
-                    android:textColor="#FF7A1A"
+                    android:textColor="@color/accent"
                     android:textSize="10sp"
                     android:textStyle="bold"
                     android:fontFamily="sans-serif-condensed"
                     android:letterSpacing="0.2"
-                    android:shadowColor="#FF7A1A"
+                    android:shadowColor="@color/accent"
                     android:shadowRadius="6"
                     android:shadowDx="0"
                     android:shadowDy="0" />

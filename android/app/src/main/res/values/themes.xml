@@ -5,7 +5,7 @@
         <item name="android:windowBackground">#0B0E12</item>
         <item name="colorPrimary">#1B2129</item>
         <item name="colorPrimaryDark">#0B0E12</item>
-        <item name="colorAccent">#FF7A1A</item>
+        <item name="colorAccent">@color/accent</item>
         <item name="android:textColorPrimary">#F0F3F6</item>
         <item name="android:textColorSecondary">#9AA5B1</item>
         <item name="android:textViewStyle">@style/LocaleText</item>
@@ -34,7 +34,7 @@
         <item name="android:textDirection">locale</item>
         <item name="android:paddingTop">18dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:textColor">#FF7A1A</item>
+        <item name="android:textColor">@color/accent</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
@@ -82,7 +82,7 @@
         <item name="android:textDirection">locale</item>
         <item name="android:paddingStart">4dp</item>
         <item name="android:paddingTop">3dp</item>
-        <item name="android:textColor">#FF7A1A</item>
+        <item name="android:textColor">@color/accent</item>
         <item name="android:textSize">9sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.15</item>
@@ -90,8 +90,8 @@
     </style>
 
     <style name="SettingSeek">
-        <item name="android:progressTint">#FF7A1A</item>
+        <item name="android:progressTint">@color/accent</item>
         <item name="android:progressBackgroundTint">#2B3550</item>
-        <item name="android:thumbTint">#FF7A1A</item>
+        <item name="android:thumbTint">@color/accent</item>
     </style>
 </resources>

@@ -1461,6 +1461,7 @@
 #elif defined(QOS_TITLE)
 #define MW2_TITLE_NAME  "Quantum of Solace campaign"
 #define T_D3D_Present          820F2700
+#define T_D3D_ArenaWait        820E60D0
 #define T_ENTRY_POINT   0x82425F18u
 #define T_IW3_LIVE 1
 #define T_DATA_TimeStampBundlePtr 0x82000718u
@@ -4231,6 +4232,10 @@
 #define T_TITLE_ID             0x415607E6u
 #define T_NET_TAG              "CD4"
 #define T_NET_NAME             "cod4recomp"
+#elif defined(QOS_TITLE)
+#define T_TITLE_ID             0x415607FFu
+#define T_NET_TAG              "QOS"
+#define T_NET_NAME             "qosrecomp"
 #elif defined(MW3_TITLE)
 #define T_TITLE_ID             0x415608CBu
 #define T_NET_TAG              "MW3"
