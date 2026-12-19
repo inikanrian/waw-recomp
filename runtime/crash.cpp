@@ -531,6 +531,11 @@ namespace
             if (!g_hangMonitorRunning.load(std::memory_order_relaxed)) break;
 
             auto batch = gpu::detail::CurrentBatchStatus();
+#if defined(QOS_TITLE)
+        { static int qosTicks = 0; ++qosTicks;
+          if (qosTicks == 16 || qosTicks == 40)
+              crash::DumpAllThreads("qos boot stall"); }
+#endif
 
             uint32_t neededSeq = 0, neededPos = 0;
             if (gpu::CheckArenaWaitDeadlock(2000000ull, neededSeq, neededPos))
