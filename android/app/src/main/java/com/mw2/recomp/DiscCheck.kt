@@ -70,6 +70,7 @@ object DiscCheck {
             if (install) Disc(8_738_846_720L, XGD3, "1ce5744bde0531aaf96f6f25e66c15939badaebf968f16606f93b1eff6d98eef")
             else Disc(8_738_846_720L, XGD3, "edd69dc09862de9a373f3b79d6916aa21552b4301893da0479ebd9300af74d41")
         0x4156091DL -> Disc(8_738_846_720L, XGD3, "0b991148d5c7d8e3e933b32119c7244e995c8ed1d950217c334c0d8b8f2ba2e4")
+        0x415607FFL -> Disc(7_835_492_352L, XGD2, "586870e30447704b9d029ea05136475cad7de55f444b9135163fce0fd393321e")
         else -> null
     }
 

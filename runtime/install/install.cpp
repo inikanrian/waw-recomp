@@ -279,6 +279,9 @@ namespace
 #elif defined(BO1_TITLE)
     constexpr uint32_t kTitleId = 0x41560855;
     constexpr const char* kTitleName = "Call of Duty: Black Ops";
+#elif defined(QOS_TITLE)
+    constexpr uint32_t kTitleId = 0x415607FF;
+    constexpr const char* kTitleName = "007: Quantum of Solace";
 #else
     constexpr uint32_t kTitleId = 0x415608CB;
     constexpr const char* kTitleName = "Modern Warfare 3";

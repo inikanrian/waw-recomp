@@ -158,6 +158,7 @@ object Setup {
         0x415608C3L -> R.string.game_bo2
         0x41560914L -> R.string.game_aw
         0x4156091DL -> R.string.game_bo3
+            0x415607FFL -> R.string.game_qos
         else -> null
     }?.let { context.getString(it) }
 

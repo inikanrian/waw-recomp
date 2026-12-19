@@ -704,6 +704,7 @@
     <string name="game_bo2" translatable="false">Call of Duty: Black Ops II</string>
     <string name="game_aw">Advanced Warfare</string>
     <string name="game_bo3">Black Ops III</string>
+    <string name="game_qos">007: Quantum of Solace</string>
     <string name="play_large">PLAY</string>
     <string name="group_play">Play options</string>
     <string name="group_extras">Extras</string>

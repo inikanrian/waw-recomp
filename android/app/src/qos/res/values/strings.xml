@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wordmark" translatable="false">QUANTUM OF SOLACE</string>
+    <string name="wordmark_recompiled" translatable="false">007 RECOMPILED</string>
+    <string name="disclaimer">UNOFFICIAL. NOT AFFILIATED WITH ACTIVISION, TREYARCH OR MICROSOFT.</string>
+    <string name="title_campaign">CAMPAIGN</string>
+    <string name="status_ready">Ready - campaign installed</string>
+</resources>
