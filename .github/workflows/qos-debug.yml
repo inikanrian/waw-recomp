@@ -1,5 +1,8 @@
 name: QoS debug
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [qos]
 jobs:
   build:
     runs-on: ubuntu-24.04
