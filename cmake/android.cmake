@@ -32,6 +32,8 @@ endif()
 # will not load at all there. Nothing in the runtime assumes a page size --
 # everything asks sysconf -- so this is purely the linker's alignment.
 target_link_options(mw2 PRIVATE -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384)
+target_compile_options(mw2 PRIVATE --target=aarch64-linux-android26)
+target_link_options(mw2 PRIVATE --target=aarch64-linux-android26)
 
 # The Vulkan entry points are pointers filled in while the process runs, from
 # whichever driver was opened, rather than symbols resolved against the

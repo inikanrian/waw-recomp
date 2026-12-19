@@ -1445,6 +1445,32 @@
 #define T_AIM_INPUT_PITCH_AXIS    12u
 #define T_AIM_INPUT_YAW_AXIS      24u
 
+#elif defined(QOS_TITLE) && defined(QOS_TITLE_MP)
+#define MW2_TITLE_NAME  "Quantum of Solace multiplayer"
+#define T_ENTRY_POINT   0x823751C0u
+#define T_IW3_LIVE 1
+#define T_DATA_TimeStampBundlePtr 0x82000718u
+#define T_DATA_DebugMonitorPtr 0x82000824u
+#define T_DATA_ModuleHandlePtr 0x8200075Cu
+#define T_DATA_DeviceTable 0u
+#define T_DATA_ClientStates 0u
+#define T_CLIENT_STRIDE 0u
+#define T_CLIENT_VALID 0u
+#define T_CLIENT_ORIGIN 0u
+#define T_CLIENT_ANGLES 0u
+#elif defined(QOS_TITLE)
+#define MW2_TITLE_NAME  "Quantum of Solace campaign"
+#define T_ENTRY_POINT   0x82425F18u
+#define T_IW3_LIVE 1
+#define T_DATA_TimeStampBundlePtr 0x82000718u
+#define T_DATA_DebugMonitorPtr 0x82000824u
+#define T_DATA_ModuleHandlePtr 0x8200075Cu
+#define T_DATA_DeviceTable 0u
+#define T_DATA_ClientStates 0u
+#define T_CLIENT_STRIDE 0u
+#define T_CLIENT_VALID 0u
+#define T_CLIENT_ORIGIN 0u
+#define T_CLIENT_ANGLES 0u
 #elif defined(WAW_TITLE) && defined(WAW_TITLE_MP)
 
 #define MW2_TITLE_NAME  "WaW multiplayer"

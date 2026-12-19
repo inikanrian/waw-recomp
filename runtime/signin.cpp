@@ -5,7 +5,7 @@
 #include "env.h"
 #include "screen.h"
 #include "online/service.h"
-#ifdef __ANDROID__
+#ifdef MW2_ANDROID
 #include "android/android.h"
 #endif
 
@@ -330,7 +330,7 @@ namespace
         LOGI("signin: the title asks the first controller to sign in to Xbox LIVE: %s", said.c_str());
         if (!screen::Drawn())
         {
-#ifdef __ANDROID__
+#ifdef MW2_ANDROID
             // A title may ask every frame it waits in its menu.
             static std::chrono::steady_clock::time_point last;
             const auto now = std::chrono::steady_clock::now();

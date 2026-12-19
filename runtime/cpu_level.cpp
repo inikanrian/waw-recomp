@@ -19,7 +19,7 @@ namespace
 {
     __attribute__((constructor(101))) void CheckProcessor()
     {
-#ifdef MW2_BASELINE_CPU
+#if defined(MW2_BASELINE_CPU) || !defined(__x86_64__)
         // The entire target was explicitly compiled for baseline x86-64.
         return;
 #else

@@ -125,6 +125,7 @@ enum class Title(val library: String, val executable: String) {
          * as another mode of the same program (docs/BO2-BRINGUP.md).
          */
         val isBo2: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo2.")
+        val isQos: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.qos.")
 
         /**
          * The launch data the campaign's startZombies leaves for the multiplayer's
@@ -150,6 +151,7 @@ enum class Title(val library: String, val executable: String) {
             isWaw -> 0x4156081CL
             isBo1 -> 0x41560855L
             isBo2 -> 0x415608C3L
+            isQos -> 0x415607FFL
             isMw3 -> 0x415608CBL
             else -> 0x41560817L
         }

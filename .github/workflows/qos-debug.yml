@@ -1,0 +1,25 @@
+name: QoS debug
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "17"}
+      - name: SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0"
+      - name: Deps
+        run: bash android/fetch_deps.sh
+      - name: Build
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew --no-daemon -PwithoutBundledDriver=true :app:assembleQosTu0Debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qos-debug-apk
+          path: android/app/build/outputs/apk/qosTu0/debug/*.apk

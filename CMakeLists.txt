@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(mw2recomp CXX)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -375,6 +376,19 @@ elseif(MW2_TITLE STREQUAL "waw" OR MW2_TITLE STREQUAL "wawmp")
     else()
         set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_waw")
     endif()
+elseif(MW2_TITLE STREQUAL "qos" OR MW2_TITLE STREQUAL "qosmp")
+    set(MW2_IS_MW3 ON)
+    set(MW2_IS_QOS ON)
+    if(NOT MW3_RECOMP_ONLY)
+        message(FATAL_ERROR "Quantum of Solace configures as World at War does: -DMW3_RECOMP_ONLY=ON -DMW3_LINK_PROBE=ON")
+    endif()
+    add_compile_definitions(MW3_TITLE=1 QOS_TITLE=1)
+    if(MW2_TITLE STREQUAL "qosmp")
+        set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_qos_mp")
+        add_compile_definitions(QOS_TITLE_MP=1)
+    else()
+        set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_qos")
+    endif()
 elseif(MW2_TITLE STREQUAL "bo1" OR MW2_TITLE STREQUAL "bo1mp")
     set(MW2_IS_MW3 ON)
     set(MW2_IS_BO1 ON)
@@ -424,7 +438,7 @@ elseif(MW2_TITLE STREQUAL "bo2" OR MW2_TITLE STREQUAL "bo2mp" OR MW2_TITLE STREQ
         set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_bo2")
     endif()
 else()
-    message(FATAL_ERROR "MW2_TITLE must be sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, wawmp, bo1, bo1mp, ghosts, ghostsmp, bo2, bo2mp, bo2tu18, or bo2mptu18, not '${MW2_TITLE}'")
+    message(FATAL_ERROR "MW2_TITLE must be sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, wawmp, bo1, bo1mp, ghosts, ghostsmp, bo2, bo2mp, bo2tu18, or bo2mptu18, qos, or qosmp, not '${MW2_TITLE}'")
 endif()
 if(MW2_EXTRA_GENERAL)
     add_compile_definitions(PPC_EXTRA_GENERAL=1)
@@ -601,7 +615,7 @@ if(NOT MW2_SPLIT STREQUAL "runtime")
     # The generated code is machine output; its warnings are noise. Guest arithmetic
     # wraps as the console's does: without -fwrapv a mulld that overflows a signed
     # register is undefined, and the compiler miscompiles it.
-    target_compile_options(ppc_recomp PRIVATE -w -fwrapv ${MW2_ARCH_OPTIONS})
+    target_compile_options(ppc_recomp PRIVATE -w -fPIC -fwrapv ${MW2_ARCH_OPTIONS})
     # The console's hardware registers are plain memory in this address space. The
     # recompiler marks the stores that address them (eieio follows), and this header
     # routes those through a hook so the XMA decoder sees its kick, lock and clear

@@ -119,6 +119,13 @@ BO2TU18 = dict(xex="bo2/tu18/default.xex", image="bo2/tu18/default.pe", ppc="ppc
 BO2MPTU18 = dict(xex="bo2/tu18/default_mp.xex", image="bo2/tu18/default_mp.pe", ppc="ppc_bo2_mp_tu18",
                  toml="config/BO2MP.tu18.toml", tables="config/bo2mp_switch_tables.tu18.toml", build="build-bo2mptu18",
                  syms="config/bo2mptu18_symbols.txt")
+# 007: Quantum of Solace campaign and multiplayer, Treyarch IW3 branch, disc.
+QOS = dict(xex="qos/tu0/default.xex", image="qos/tu0/default.pe", ppc="ppc_qos",
+           toml="config/QOS.toml", tables="config/qos_switch_tables.toml", build="build-qos",
+           syms="config/qos_symbols.txt")
+QOSMP = dict(xex="qos/tu0/default_mp.xex", image="qos/tu0/default_mp.pe", ppc="ppc_qos_mp",
+             toml="config/QOSMP.toml", tables="config/qosmp_switch_tables.toml", build="build-qosmp",
+             syms="config/qosmp_symbols.txt")
 VERSIONS = ("tu6", "tu0")
 VERSION = os.environ.get("MW2_VERSION", "tu6")
 if VERSION not in VERSIONS:
@@ -152,6 +159,8 @@ TITLES["bo2"] = BO2
 TITLES["bo2mp"] = BO2MP
 TITLES["bo2tu18"] = BO2TU18
 TITLES["bo2mptu18"] = BO2MPTU18
+TITLES["qos"] = QOS
+TITLES["qosmp"] = QOSMP
 
 NAME = os.environ.get("MW2_TITLE", "sp")
 if NAME not in TITLES:

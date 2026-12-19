@@ -1,0 +1,64 @@
+# 007: Quantum of Solace (default.xex)
+[main]
+file_path = "../qos/tu0/default.xex"
+out_directory_path = "../ppc_qos"
+switch_table_file_path = "qos_switch_tables.toml"
+skip_lr = false
+skip_msr = false
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+cr_as_local = true
+non_argument_as_local = true
+non_volatile_as_local = true
+restgprlr_14_address = 0x825A8A10
+savegprlr_14_address = 0x825A89C0
+restfpr_14_address = 0x825A8ABC
+savefpr_14_address = 0x825A8A70
+setjmp_address = 0x825ABAE0
+longjmp_address = 0x825AB7C0
+invalid_instructions = [
+    { data = 0x00485645, size = 0x2E8 },
+]
+functions = [
+    { address = 0x825ABAE0, size = 0x2CC },
+{ address = 0x820E54E8, size = 0xEC },
+    { address = 0x82160EF8, size = 0x164 },
+    { address = 0x821621D8, size = 0x8C },
+    { address = 0x8217BC38, size = 0x84 },
+    { address = 0x82181340, size = 0x7C },
+    { address = 0x82194FC8, size = 0x84 },
+    { address = 0x821C1570, size = 0xD4 },
+    { address = 0x821C1648, size = 0xC4 },
+    { address = 0x821C1710, size = 0x2CC },
+    { address = 0x82201618, size = 0x78 },
+    { address = 0x8220D6C0, size = 0x98 },
+    { address = 0x82267AD8, size = 0xBC },
+    { address = 0x82277338, size = 0x50 },
+    { address = 0x8227A400, size = 0xEC },
+    { address = 0x8228BAD0, size = 0x6C },
+    { address = 0x822A5F98, size = 0x26C },
+    { address = 0x822C7830, size = 0x2B8 },
+    { address = 0x822CE860, size = 0x60 },
+    { address = 0x822D3A98, size = 0x74 },
+    { address = 0x822D9730, size = 0x80 },
+    { address = 0x822DE360, size = 0x2B8 },
+    { address = 0x822E2290, size = 0x1BC },
+    { address = 0x822E2450, size = 0x198 },
+    { address = 0x822ECC38, size = 0xA8 },
+    { address = 0x82304478, size = 0x138 },
+    { address = 0x8233ADD0, size = 0xE8 },
+    { address = 0x8233CAD0, size = 0x11C },
+    { address = 0x8234E8C0, size = 0x50 },
+    { address = 0x8234EE60, size = 0x8C },
+    { address = 0x8234EEF0, size = 0x8C },
+    { address = 0x8234EF80, size = 0x8C },
+    { address = 0x823502D8, size = 0x148 },
+    { address = 0x8235D540, size = 0xDC },
+    { address = 0x82373ED8, size = 0x128 },
+    { address = 0x82376428, size = 0x9C },
+    { address = 0x823D33E8, size = 0x48 },
+    { address = 0x82574E88, size = 0x1C8 },
+    { address = 0x82597790, size = 0x100 },
+    { address = 0x825A1298, size = 0x128 },
+]

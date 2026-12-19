@@ -612,6 +612,15 @@ android {
                 }
             }
         }
+        create("qos") {
+            dimension = "title"
+            applicationId = "com.qos.recomp$appSuffix"
+            names("007", "007: Quantum of Solace")
+            buildConfigField("String", "UPDATE_REPO", "\"\"")
+            buildConfigField("String", "LIBRARY_SP", "\"qos\"")
+            buildConfigField("String", "LIBRARY_MP", "\"\"")
+            externalNativeBuild { cmake { arguments += listOf("-DMW2_TITLE=qos", "-DMW3_RECOMP_ONLY=ON", "-DMW3_LINK_PROBE=ON", "-DMW2_ONLINE=none", "-DMW2_LTO=OFF", "-DMW2_PGO=OFF") } }
+        }
         create("tu0") {
             dimension = "tu"
             buildConfigField("String", "MW2_TU", "\"tu0\"")
@@ -637,7 +646,7 @@ android {
     androidComponents {
         beforeVariants { variant ->
             val flavors = variant.productFlavors.toMap()
-            if (flavors["title"] in setOf("mw3", "mw3mp", "mw2", "cod4", "aw", "bo3", "waw", "bo1", "ghosts", "bo2") && flavors["tu"] == "tu6") variant.enable = false
+            if (flavors["title"] in setOf("mw3", "mw3mp", "mw2", "cod4", "aw", "bo3", "waw", "bo1", "ghosts", "bo2", "qos") && flavors["tu"] == "tu6") variant.enable = false
             // A second copy is a test harness, never a release.
             if (mpInstance > 1 && flavors["title"] == "mw3mp" && variant.buildType != "debug") variant.enable = false
         }
@@ -684,7 +693,7 @@ android {
         // Ops III's apps carry the same Turnip driver and nothing else of
         // src/mw3/assets (the camouflage packs are MW3's): a copy of the
         // drivers folder alone, made by bundledDriverAssets below.
-        listOf("campaign", "multiplayer", "mw2", "cod4", "aw", "bo3", "waw", "bo1", "ghosts", "bo2").forEach { getByName(it) { assets.srcDir(mw2DriverAssets) } }
+        listOf("campaign", "multiplayer", "mw2", "cod4", "aw", "bo3", "waw", "bo1", "ghosts", "bo2", "qos").forEach { getByName(it) { assets.srcDir(mw2DriverAssets) } }
         // Every app carries the driver catalog it was built with (android/drivers/catalog.json).
         getByName("main") { assets.srcDir(driverCatalogAssets) }
     }
