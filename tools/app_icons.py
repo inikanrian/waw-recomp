@@ -196,7 +196,7 @@ def mark(kind):
     raise ValueError(kind)
 
 
-def emblem(key, label, accent, ring, kind, about, cap=15.0):
+def emblem(key, label, accent, ring, kind, about, cap=15.0, plain=False):
     """One game's icon: its layers as lists of (fill, contours)."""
     # The ring, open where the plate crosses it, and its north and south ticks.
     gap = math.degrees(math.asin((C - PLATE[1] + 1.6) / RING_R))
@@ -212,7 +212,7 @@ def emblem(key, label, accent, ring, kind, about, cap=15.0):
     shine = linear(C - RING_R - 2, C + RING_R + 2, (0, "#66FFFFFF"), (0.5, "#00FFFFFF"), (1, "#73000000"))
     return {
         "key": key, "label": label, "accent": accent, "about": about,
-        "background": [(radial(38, 34, 90, (0, mix(GUNMETAL[0], accent, 0.18)),
+        "background": [("#FF000000" if plain else radial(38, 34, 90, (0, mix(GUNMETAL[0], accent, 0.18)),
                                (1, mix(GUNMETAL[1], accent, 0.05))), [rect(0, 0, 108, 108)])],
         "foreground": [
             (radial(C, 50, RING_R, (0, alpha(accent, 0.20)), (1, alpha(accent, 0.0))), [circle(RING_R - 1.6)]),
@@ -228,8 +228,8 @@ def emblem(key, label, accent, ring, kind, about, cap=15.0):
     }
 
 
-def game(key, label, accent, kind, about, ring=None):
-    return emblem(key, label, accent, ring or accent, kind, about)
+def game(key, label, accent, kind, about, ring=None, plain=False):
+    return emblem(key, label, accent, ring or accent, kind, about, plain=plain)
 
 
 # Where each icon goes: main is Modern Warfare 2's (the mw2, campaign and
@@ -244,7 +244,7 @@ ICONS = [
     ("bo1", game("bo1", "BO1", "#E5463B", "chevron-down", "BO1: red, a chevron pointing down")),
     ("ghosts", game("ghosts", "GH", "#9FB2C4", "chevrons", "Ghosts: slate, two chevrons")),
     ("bo3", game("bo3", "BO3", "#FF4FB4", "diamond", "BO3: magenta, a diamond")),
-    ("qos", game("qos", "007", "#2D9CDB", "diamond", "007: blue, a diamond")),
+    ("qos", game("qos", "007", "#2D9CDB", "diamond", "007: blue on plain black, a diamond", plain=True)),
     ("bo2", game("bo2", "BO2", "#FF8A3D", "chevrons", "BO2: orange, two chevrons")),
 ]
 

@@ -61,7 +61,7 @@ bool gpu::detail::ArenaProgress(uint32_t address, uint32_t value)
     const int32_t advance = int32_t(value - g_sequence);
     if (g_sequence && (advance <= 0 || advance > kMaxAdvance))
     {
-#if defined(MW2_ANDROID) && !defined(MW3_TITLE)
+#if defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE))
         // The MW2 phone build only: a jump backwards of more than a lap of
         // the ring (~64-128 sequence counts), or a restart near 0, is taken
         // for the title resetting its counter and applied. Everywhere else a
@@ -103,7 +103,7 @@ void gpu::SetArenaProgressBlock(uint32_t address)
     if (prev != physical)
     {
         LOGI("gpu: arena progress block at %08X (physical %08X)", address, physical);
-#if defined(MW2_ANDROID) && !defined(MW3_TITLE)
+#if defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE))
         // The MW2 phone build starts the sequence over with a new block.
         // Elsewhere the sequence is the title's and outlives the address it
         // is reported through.
@@ -135,7 +135,7 @@ uint32_t gpu::GetArenaSequence()
     return g_sequence;
 }
 
-#if defined(MW2_ANDROID) && !defined(MW3_TITLE)
+#if defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE))
 // The MW2 phone build's hang monitor writes the progress D3D is waiting for
 // when the ring has gone idle under it. No other build does: it tells the
 // title the command processor read commands it never saw.

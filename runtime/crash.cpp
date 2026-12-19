@@ -520,7 +520,7 @@ namespace
     void HangMonitorLoop()
     {
         uint32_t lastLoggedSec = 0;
-#if !(defined(MW2_ANDROID) && !defined(MW3_TITLE))
+#if !(defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE)))
         // The arena wait already reported, so one stuck wait is one line.
         uint32_t reportedSeq = 0, reportedPos = 0;
         bool reportedWait = false;
@@ -540,7 +540,7 @@ namespace
                     const uint32_t block = gpu::GetArenaProgressBlock();
                     if (block)
                     {
-#if defined(MW2_ANDROID) && !defined(MW3_TITLE)
+#if defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE))
                         // The MW2 phone build only: write what D3D is waiting
                         // for into its progress block.
                         const uint32_t posTag = (neededPos & ~3u) | (neededSeq & 3u);
