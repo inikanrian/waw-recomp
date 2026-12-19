@@ -162,6 +162,15 @@ PPC_FUNC(__imp__RtlInitializeCriticalSectionAndSpinCount)
 PPC_FUNC(__imp__RtlEnterCriticalSection)
 {
     const uint32_t cs = ctx.r3.u32, me = CurrentKThread(ctx);
+    // QoS: D3D's static CS reaches here uninitialised (lock 0, no owner);
+    // a held CS always has recursion/owner set, so this is safe to init.
+    if (*GuestPtr<be32>(cs + kLockCount) == 0 &&
+        *GuestPtr<be32>(cs + kRecursionCount) == 0 &&
+        *GuestPtr<be32>(cs + kOwningThread) == 0)
+    {
+        LOGW("sync: critical section at %08X was uninitialised; initialising", cs);
+        Initialise(cs, 0);
+    }
     if (TakeIfOwned(cs, me)) return;
     for (uint32_t spin = *GuestPtr<uint8_t>(cs + 1) * 256u; spin; spin--)
         if (CompareExchange(cs + kLockCount, uint32_t(-1), 0)) { Own(cs, me); return; }
