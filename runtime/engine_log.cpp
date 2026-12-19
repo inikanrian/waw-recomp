@@ -103,6 +103,7 @@ GUEST_HOOK(T_Scr_LinkThread)
 }
 #endif
 
+#ifndef QOS_TITLE
 GUEST_HOOK(T_Com_Error)
 {
     // The caller's address: the same message is raised from several places, and
@@ -139,6 +140,7 @@ GUEST_HOOK(T_Com_Error)
     GUEST_ORIG(T_Com_Error)(ctx, base);
 }
 
+#endif
 #ifdef T_Lua_Error
 // Advanced Warfare's menus are Lua (Havok Script, linked in), and the
 // interpreter raises every error of a script or of its own library through

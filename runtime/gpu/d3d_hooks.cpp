@@ -337,6 +337,7 @@ bool gpu::CheckArenaWaitDeadlock(uint64_t maxWaitUs, uint32_t& outSeq, uint32_t&
 // The device's other fields are in docs/d3d9-seam.md. The wait itself is
 // made asleep first (gpu::AwaitArenaProgress); the title's, which spins, then
 // finds it over.
+#ifndef QOS_TITLE
 GUEST_HOOK(T_D3D_ArenaWait)
 {
     constexpr uint32_t kProgressBlock = T_DEV_ProgressBlock;   // in D3D9's device structure
@@ -354,6 +355,7 @@ GUEST_HOOK(T_D3D_ArenaWait)
     g_arenaWaitActive.store(false, std::memory_order_release);
 }
 
+#endif
 #ifdef T_D3D_QueryWait
 // The title's wait for an occlusion query's count, made in the middle of a
 // frame with nothing more written to the ring: the count's draws would go
