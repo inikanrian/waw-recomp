@@ -39,7 +39,7 @@ namespace gpu
     // was a third of a core of its render thread whenever the command
     // processor was the slower of the two (AYN Thor, Survival).
     void AwaitArenaProgress(uint32_t block, uint32_t position, uint32_t sequence);
-#if defined(MW2_ANDROID) && !defined(MW3_TITLE)
+#if defined(MW2_ANDROID) && (!defined(MW3_TITLE) || defined(QOS_TITLE))
     void ForceArenaProgress(uint32_t sequence, uint32_t position);
 #endif
     bool CheckArenaWaitDeadlock(uint64_t maxWaitUs, uint32_t& outSeq, uint32_t& outPos);
