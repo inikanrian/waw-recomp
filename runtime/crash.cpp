@@ -533,7 +533,7 @@ namespace
             auto batch = gpu::detail::CurrentBatchStatus();
 #if defined(QOS_TITLE)
         { static int qosTicks = 0; ++qosTicks;
-          if (qosTicks == 16 || qosTicks == 40)
+          if (qosTicks == 16 || qosTicks == 40 || qosTicks == 120 || qosTicks == 240)
               crash::DumpAllThreads("qos boot stall"); }
 #endif
 
