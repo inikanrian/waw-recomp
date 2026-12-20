@@ -909,8 +909,13 @@ loc_8213D778:
 	// mtctr r0
 	ctx.ctr.u64 = ctx.r0.u64;
 	// bctr 
-	PPC_CALL_INDIRECT_FUNC(ctx.ctr.u32);
-	return;
+switch (ctx.r11.u32) {
+case 0: goto loc_8213D7A4;
+case 1: goto loc_8213D7BC;
+case 2: goto loc_8213D7EC;
+case 3: goto loc_8213D7D4;
+default: goto loc_8213D834;
+}
 	// lwz r16,-10332(r19)
 	ctx.r16.u64 = PPC_LOAD_U32(ctx.r19.u32 + -10332);
 	// lwz r16,-10308(r19)
@@ -921,6 +926,7 @@ loc_8213D778:
 	ctx.r16.u64 = PPC_LOAD_U32(ctx.r19.u32 + -10284);
 	// lwz r16,-10188(r19)
 	ctx.r16.u64 = PPC_LOAD_U32(ctx.r19.u32 + -10188);
+loc_8213D7A4:
 	// rlwinm r11,r31,3,0,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 3) & 0xFFFFFFF8;
 	// add r9,r31,r11
@@ -946,6 +952,7 @@ loc_8213D7BC:
 	ctx.r5.u64 = PPC_LOAD_U32(ctx.r8.u32 + 24);
 	// b 0x8213d848
 	goto loc_8213D848;
+loc_8213D7D4:
 	// rlwinm r11,r31,3,0,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 3) & 0xFFFFFFF8;
 	// add r9,r31,r11
@@ -958,6 +965,7 @@ loc_8213D7BC:
 	ctx.r5.u64 = PPC_LOAD_U32(ctx.r8.u32 + 32);
 	// b 0x8213d848
 	goto loc_8213D848;
+loc_8213D7EC:
 	// cmpwi cr6,r31,136
 	ctx.cr6.compare<int32_t>(ctx.r31.s32, 136, ctx.xer);
 	// blt cr6,0x8213d7fc
@@ -997,6 +1005,7 @@ loc_8213D81C:
 	ctx.r5.u64 = PPC_LOAD_U32(ctx.r8.u32 + 28);
 	// b 0x8213d848
 	goto loc_8213D848;
+loc_8213D834:
 	// rlwinm r11,r31,3,0,28
 	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 3) & 0xFFFFFFF8;
 	// add r9,r31,r11
