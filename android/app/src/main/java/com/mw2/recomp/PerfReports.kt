@@ -208,7 +208,7 @@ object PerfReports {
     val game: String? = when {
         Title.isBo3 -> "bo3"
         // Black Ops II sends none either until the server names it (README-BO2.md: no performance reports yet).
-        Title.isWaw || Title.isBo1 || Title.isGhosts || Title.isBo2 -> null
+        Title.isQos || Title.isWaw || Title.isBo1 || Title.isGhosts || Title.isBo2 -> null
         Title.isMw3 -> "mw3"
         Title.isCod4 -> "cod4"
         Title.isAw -> "aw"

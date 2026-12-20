@@ -150,7 +150,9 @@ namespace
         {
             LOGW("XexExecutableModuleHandle: ordinal 0x193 is at %08X, MW3 caller reads %08X",
                  importRecord, kModuleHandleGlobal);
-            return;
+                    const uint32_t ha = kernel::AllocateGuest(uint32_t(xexHeader.size()), 16);
+                    if (ha) { std::memcpy(guest::Base() + ha, xexHeader.data(), xexHeader.size()); g_executableXexHeader = ha; LOGI("XEX header installed at %08X", ha); }
+                    return;
         }
 
         constexpr uint32_t kLdrEntrySize = 0x64;
@@ -179,7 +181,7 @@ namespace
     }
 #endif
 
-#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE) || defined(BO1_TITLE)
+#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE) || defined(BO1_TITLE) || defined(QOS_TITLE)
     // The kernel's variables, which an executable imports as it does the
     // kernel's functions: its record for one holds, once loaded, the
     // variable's address. Advanced Warfare's D3D9 (XDK 21256) enters
@@ -324,7 +326,7 @@ void kernel::Initialise(const std::filesystem::path& gameRoot, const std::vector
     InstallExecutableModuleHandle(xexHeader);
 #endif
     FindSpa(xexHeader);
-#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE) || defined(BO1_TITLE)
+#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE) || defined(BO1_TITLE) || defined(QOS_TITLE)
     InstallKernelVariables();
 #endif
     g_gameRoot = gameRoot;
