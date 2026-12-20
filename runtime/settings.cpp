@@ -109,6 +109,8 @@ bool settings::IsDiagnosticSwitch(const std::string& name)
     // end (docs/switches.md); the app has no setting of it for the file to
     // override.
     if (name == "MW2_AWAY_KEEP") return true;
+    for (const char* exact : { "MW2_SHADOWS", "MW2_DOF", "MW2_NO_MSAA", "MW2_SMALL_GPU", "MW2_SCENE_DYNAMIC", "MW2_SCENE_FLOOR", "MW2_SCENE_CEILING" })
+        if (name == exact) return true;
     // What came in from the K56 contest's entry c3 in December 2026, each a
     // switch a player may be asked to turn off or on (docs/switches.md): the
     // software decoder's rows of blocks, a title's busy waits that sleep
