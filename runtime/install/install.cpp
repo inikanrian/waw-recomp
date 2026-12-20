@@ -423,7 +423,13 @@ namespace
         const std::string prefix = std::string(kDiscFolder) + "/";
         if (lower.size() <= prefix.size() + 3 || lower.compare(0, prefix.size(), prefix) != 0) return false;
         const std::string file = lower.substr(prefix.size());
+#ifdef QOS_TITLE
+        // QoS: highmip/<digit>/<name>.hi, one folder deeper than COD4.
+        if (file.size() < 6 || !std::isdigit(uint8_t(file[0])) || file[1] != '/') return false;
+        if (file.find_first_of("/\\:", 2) != std::string::npos) return false;
+#else
         if (file.find_first_of("/\\:") != std::string::npos || file == "." || file == "..") return false;
+#endif
 #ifdef AW_TITLE
         return IsGameFile(file);
 #else
@@ -439,7 +445,7 @@ namespace
         std::vector<const install::Source::File*> files;
         for (const auto& file : source.FolderFiles())
             if (IsFolderFile(file.name)) files.push_back(&file);
-#if defined(BO3_TITLE)
+#if defined(BO3_TITLE) || defined(QOS_TITLE)
         for (const auto& file : source.DeepFiles())
             if (IsFolderFile(file.name)) files.push_back(&file);
 #endif
